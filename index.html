@@ -2,77 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Mind | Private AI on your device. Made by Ahnaf T. and Claude</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local Mind | Run AI on your device. Keep your data yours.</title>
+<meta name="description" content="Local Mind runs AI models privately on your own device. Nothing you type leaves it. Made by Ahnaf T. and Claude.">
+<meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1510" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%231d6b4f'/%3E%3Cpath d='M9 22l8-11 8 11M9 22h16' stroke='white' stroke-width='1.8' fill='none'/%3E%3Cg fill='white'%3E%3Ccircle cx='9' cy='22' r='3'/%3E%3Ccircle cx='17' cy='11' r='3'/%3E%3Ccircle cx='25' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f5f2;--panel:#fff;--ink:#16231b;--mute:#5a6e61;--line:#d8e0d6;--accent:#1d6b4f;--on:#fff;--me:#e2eee7;--danger:#b3261e;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1510;--panel:#151f18;--ink:#e7f1ea;--mute:#9bb3a4;--line:#273629;--accent:#4fc08d;--on:#07120b;--me:#1c3125;--danger:#ff8a80;color-scheme:dark}}
+:root{--bg:#f3f5f2;--panel:#fff;--ink:#16231b;--mute:#5a6e61;--line:#d8e0d6;--accent:#1d6b4f;--on:#fff;--me:#e2eee7;--danger:#b3261e;--warn:#8a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1510;--panel:#151f18;--ink:#e7f1ea;--mute:#9bb3a4;--line:#273629;--accent:#4fc08d;--on:#07120b;--me:#1c3125;--danger:#ff8a80;--warn:#f0c26a;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--panel);border-bottom:1.5px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px}.brand b{font-size:1.15rem;letter-spacing:-.01em;display:block;line-height:1.2}.brand small{color:var(--mute);font-size:.8rem}
-main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:24px 18px}
-h2{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.02em}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));background:var(--panel);border-bottom:1.5px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand b{font-size:1.15rem;display:block;line-height:1.2}.brand small{color:var(--mute);font-size:.78rem;display:block}
+#chip{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{flex:1;min-height:0;width:100%;max-width:880px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-left));overflow-y:auto;-webkit-overflow-scrolling:touch}
+h2{margin:0 0 4px;font-size:1.55rem;letter-spacing:-.02em}
 .small{color:var(--mute);font-size:.88rem;margin:4px 0}.err{color:var(--danger)}
 button,select,input,textarea{font:inherit;color:var(--ink)}
-button{font-weight:600;background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer}
+input[type=text],select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+button{font-weight:600;background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer;touch-action:manipulation}
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
 button.danger{color:var(--danger)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:hover:not(:disabled){border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input[type=text],select,textarea{background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:8px 11px;width:100%}
-.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0}.tools input[type=text]{flex:1;min-width:180px}.tools label{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--mute);white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:14px}.card h3{margin:0 0 8px;font-size:1rem}.card p{margin:4px 0}
+#rec{border-color:var(--accent)}#rec button{margin-top:8px;width:100%}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:.92rem}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0}.tools input[type=text]{flex:1;min-width:150px}.tools label{display:flex;gap:7px;align-items:center;font-size:.9rem;color:var(--mute)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px}
 .row.act{border-color:var(--accent)}.info{flex:1;min-width:0;display:flex;flex-direction:column}.info b{overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--accent);border:1.5px solid var(--accent);border-radius:20px;padding:0 8px;margin-left:6px}
-#log{display:flex;flex-direction:column;gap:14px;min-height:40vh;max-height:56vh;overflow-y:auto;padding:4px 2px 12px}
-.m{max-width:90%;padding:10px 14px;border-radius:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);border:1.5px solid var(--accent);border-radius:20px;padding:0 8px;margin:0 0 0 6px;vertical-align:middle}.tag.w{color:var(--warn);border-color:var(--warn)}
+#chat{height:100%;display:flex;flex-direction:column;min-height:0}
+#log{flex:1;min-height:120px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}
+.m{max-width:92%;padding:10px 14px;border-radius:14px;overflow-wrap:anywhere}
 .me{align-self:flex-end;background:var(--me);white-space:pre-wrap}
 .ai{align-self:flex-start;background:var(--panel);border:1.5px solid var(--line)}
 .ai .body{white-space:pre-wrap}.sys{align-self:center;color:var(--mute);font-size:.88rem;white-space:pre-wrap;text-align:center}
-.act2{margin-top:6px}.act2 button,.cp{font-size:.78rem;padding:2px 9px}
+.act2{margin-top:6px}.act2 button,.cp{font-size:.78rem;padding:2px 9px;min-height:28px}
 pre{position:relative;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;margin:8px 0;white-space:pre}
 pre .cp{position:absolute;top:6px;right:6px}pre code{font:13px/1.5 ui-monospace,Consolas,monospace}.ic{font:.9em ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:5px}
-#pal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#pal button{font-size:.82rem;padding:3px 10px}
-.comp{display:flex;gap:8px;align-items:flex-end}.comp textarea{resize:none}
-.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--mute)}
-.bar2 input[type=range]{width:110px;accent-color:var(--accent)}
-details{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
-details select{margin:10px 0}
-footer{text-align:center;padding:16px;color:var(--mute);font-size:.85rem;border-top:1.5px solid var(--line);background:var(--panel)}footer b{color:var(--ink)}
+#pal{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#pal button{font-size:.85rem;padding:3px 11px;min-height:32px}
+.comp{display:flex;gap:8px;align-items:flex-end}.comp textarea{resize:none;max-height:30vh}
+.bar2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:.88rem;color:var(--mute)}.bar2 input[type=range]{width:100px;accent-color:var(--accent)}.bar2 button{min-height:34px;padding:4px 12px}
+details{margin:10px 0 4px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px}summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details select,details textarea{margin:8px 0}
+footer{text-align:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));color:var(--mute);font-size:.83rem;border-top:1.5px solid var(--line);background:var(--panel)}footer b{color:var(--ink)}
 [hidden]{display:none!important}
+@media(max-width:640px){.cards{grid-template-columns:1fr}.row{flex-wrap:wrap}.info{flex-basis:100%}.row button{flex:1}h2{font-size:1.35rem}.m{max-width:96%}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--accent)"/><g stroke="var(--on)" stroke-width="1.8" fill="none"><path d="M9 22l8-11 8 11M9 22h16"/></g><g fill="var(--on)"><circle cx="9" cy="22" r="3"/><circle cx="17" cy="11" r="3"/><circle cx="25" cy="22" r="3"/></g></svg>
-    <div><b>Local Mind</b><small>Private AI on your device</small></div>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="flex:none"><rect width="34" height="34" rx="9" fill="var(--accent)"/><path d="M9 22l8-11 8 11M9 22h16" stroke="var(--on)" stroke-width="1.8" fill="none"/><g fill="var(--on)"><circle cx="9" cy="22" r="3"/><circle cx="17" cy="11" r="3"/><circle cx="25" cy="22" r="3"/></g></svg>
+    <div><b>Local Mind</b><small>Run AI on your device. Keep your data yours.</small></div>
   </div>
   <button id="chip">Models</button>
 </header>
 <main>
 <section id="lib">
   <h2>Model library</h2>
-  <p class="small">Download as many models as you like and switch between them. Everything runs on your device and stays there. Each model is a one-time download that works offline afterwards.</p>
-  <div class="tools"><input type="text" id="q" placeholder="Search models" aria-label="Search models"><label><input type="checkbox" id="big"> Show large models</label><button id="back" hidden>Back to chat</button></div>
-  <div id="prog" hidden><div class="bar"><i id="bar"></i></div><p class="small" id="pt"></p></div>
+  <p class="small">Download as many models as you like and switch between them. Everything runs on your device. Each model is a one-time download that works offline afterwards.</p>
+  <div class="cards"><div class="card" id="dev"></div><div class="card" id="rec" hidden></div></div>
   <p class="small err" id="gpu"></p>
+  <div id="prog" hidden><div class="bar"><i id="bar"></i></div><p class="small" id="pt"></p></div>
+  <div class="tools"><input type="text" id="q" placeholder="Search models" aria-label="Search models"><label><input type="checkbox" id="big"> Show heavier models</label><button id="back" hidden>Back to chat</button></div>
   <div id="rows"></div>
   <p class="small" id="store"></p>
-  <p class="small">Models are saved in your browser for this exact web address. Open the app from the same address each time to find them again. Deleting a model frees its storage immediately. You can click the Show large models to find heavy artifical intelligence. </p>
+  <p class="small">Models are saved in your browser for this exact web address, so open the app from the same address each time. Tick “Show heavier models” to see bigger, smarter models that need a stronger device. Deleting a model frees its storage immediately.</p>
 </section>
 <section id="chat" hidden>
   <div id="log" aria-live="polite"></div>
   <div id="pal" hidden></div>
-  <div class="comp"><textarea id="in" rows="2" placeholder="Type a message or a command like /summarize. Enter sends, Shift+Enter adds a line." aria-label="Message"></textarea><button class="primary" id="send">Send</button><button id="stop" hidden>Stop</button></div>
+  <div class="comp"><textarea id="in" rows="1" placeholder="Message, or type / for commands" aria-label="Message" enterkeyhint="send"></textarea><button class="primary" id="send">Send</button><button id="stop" hidden>Stop</button></div>
   <div class="bar2"><label>Creativity <input type="range" id="temp" min="0" max="1.2" step="0.1" value="0.3"> <span id="tv">0.3</span></label><button id="retry">Regenerate</button><button id="clear">New chat</button><span id="stats"></span></div>
   <details><summary>Instructions the AI must follow</summary>
     <select id="preset" aria-label="Preset"></select>
-    <textarea id="sys" rows="4" placeholder="Write your own standing rules, for example: Always answer in three bullet points." aria-label="Custom instructions"></textarea>
-    <p class="small">The AI is already told to follow your instructions exactly. Your rules here apply to every message.</p>
+    <textarea id="sys" rows="3" placeholder="Your standing rules, for example: Always answer in three bullet points." aria-label="Custom instructions"></textarea>
+    <p class="small">The AI already follows your instructions exactly. Rules written here apply to every message.</p>
   </details>
 </section>
 </main>
@@ -82,7 +94,7 @@ footer{text-align:center;padding:16px;color:var(--mute);font-size:.85rem;border-
 import * as webllm from "https://esm.run/@mlc-ai/web-llm@0.2.87";
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-const BASE="Follow the user's instructions exactly, including any requested format, length or language. Do not add extra commentary unless asked. If something is unclear, make a sensible assumption and state it in one short line. If you do not know something, say so.";
+const BASE="You are Local Mind, a direct and capable assistant running privately on the user's device. Follow the user's instructions exactly, including format, length and language. Answer clearly and get to the point. Do not lecture, moralize or pad answers with unnecessary warnings. Give practical, honest information, and mention a professional or a safety point only when it truly matters. If something is unclear, make a sensible assumption and state it in one short line. If you do not know something, say so.";
 const PRESETS={"General assistant":"","Study tutor":"Teach like a patient tutor: explain step by step in simple words, give one small example, then ask one short check question.","Writing editor":"Act as a careful editor. Improve clarity and tone, keep the meaning, and briefly list what you changed.","Code helper":"Act as a practical programmer. Give short, correct code with a one-line explanation.","Brainstorm partner":"Give a varied list of concrete ideas, then recommend which to try first and why."};
 for(const k in PRESETS)$("preset").add(new Option(k,k));
 const CMDS={
@@ -95,49 +107,83 @@ const CMDS={
 };
 const LOCAL={help:"Show all commands",clear:"Start a new chat",model:"Open the model library",system:"/system <rules> sets standing instructions",export:"Save this chat as a text file",retry:"Regenerate the last answer"};
 
-let engine=null,activeId=null,busy=false,history=[],installed=new Set(),armed=null;
-const pretty=id=>id.replace(/-MLC$/,"");
-const ALL=[...new Map((webllm.prebuiltAppConfig?.model_list||[]).filter(m=>/instruct|chat|-it-|hermes/i.test(m.model_id)&&!/embed|vision|vlm|llava/i.test(m.model_id)).map(m=>[m.model_id,m])).values()].sort((a,b)=>(a.vram_required_MB||0)-(b.vram_required_MB||0));
-if(!navigator.gpu)$("gpu").textContent="This browser has no WebGPU, which the AI needs. Use a recent Chrome or Edge on a desktop or laptop.";
-else if(location.protocol==="file:")$("gpu").textContent="Opened as a file. If a model fails to load, run python -m http.server 8000 in this folder and open http://localhost:8000/local-mind-pro.html";
+let engine=null,activeId=null,busy=false,history=[],installed=new Set(),armed=null,REC=null,wl=null,retried=false;
+const D={mobile:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||!!(navigator.userAgentData&&navigator.userAgentData.mobile),ram:navigator.deviceMemory||0,cpu:navigator.hardwareConcurrency||0,gpu:"Unknown",f16:false,maxBuf:0,free:0,budget:0};
+const pretty=id=>id.replace(/-MLC$/,""),mb=m=>m.vram_required_MB||0,gb=m=>(mb(m)/1000).toFixed(1);
+const fe=e=>{const s=String(e&&e.message||e);return/memory|alloc|device|lost|buffer|limit/i.test(s)?"Your device ran out of memory for this model. Choose a smaller one. The recommended model is the safest choice.":s};
+const ALL=[...new Map((webllm.prebuiltAppConfig?.model_list||[]).filter(m=>/instruct|chat|-it-|hermes/i.test(m.model_id)&&!/embed|vision|vlm|llava/i.test(m.model_id)).map(m=>[m.model_id,m])).values()].sort((a,b)=>mb(a)-mb(b));
+const memErr=e=>/memory|alloc|device|lost|buffer|limit/i.test(String(e&&e.message||e)),lostErr=e=>/not loaded|device.*lost|lost.*device/i.test(String(e&&e.message||e));
+const pick=()=>ALL.filter(m=>ok(m)&&!/coder|math|r1|deepseek/i.test(m.model_id)&&mb(m)>=300&&mb(m)<=D.budget).sort((a,b)=>mb(b)-mb(a))[0]||ALL.filter(ok)[0]||null;
+function cap(v){D.budget=Math.max(300,Math.min(D.budget,v));D.capped=true;try{localStorage.setItem("lmp.cap",String(D.budget))}catch(e){}REC=pick()}
+async function recover(){
+  const id=activeId,m=ALL.find(x=>x.model_id===id);
+  try{if(engine)await engine.unload()}catch(e){}engine=null;
+  if(!retried&&id){retried=true;try{engine=await webllm.CreateMLCEngine(id,{initProgressCallback:r=>{$("stats").textContent=r.text||""}});return true}catch(e){engine=null}}
+  activeId=null;if(m)cap(mb(m)-1);return false;
+}
+const ok=m=>(D.f16||!(m.required_features||[]).includes("shader-f16"))&&(!m.buffer_size_required_bytes||!D.maxBuf||m.buffer_size_required_bytes<=D.maxBuf);
 
-async function refreshInstalled(){await Promise.all(ALL.map(async m=>{try{(await webllm.hasModelInCache(m.model_id))?installed.add(m.model_id):installed.delete(m.model_id)}catch(e){}}))}
-async function storage(){try{const e=await navigator.storage.estimate();$("store").textContent=`Browser storage in use: ${(e.usage/1e9).toFixed(2)} GB of about ${Math.round(e.quota/1e9)} GB available.`}catch(e){}}
-function show(v){$("lib").hidden=v!=="lib";$("chat").hidden=v!=="chat";$("back").hidden=!engine;$("chip").textContent=activeId?"Model: "+pretty(activeId):"Models"}
+async function detect(){
+  if(navigator.gpu){try{const a=await navigator.gpu.requestAdapter();if(a){D.f16=a.features.has("shader-f16");D.maxBuf=a.limits.maxBufferSize||0;const i=a.info||(a.requestAdapterInfo?await a.requestAdapterInfo():{});D.gpu=[i.vendor,i.architecture||i.device||i.description].filter(Boolean).join(" ")||"WebGPU graphics chip"}else $("gpu").textContent="WebGPU is present but no graphics adapter was found."}catch(e){}}
+  else $("gpu").textContent="This browser has no WebGPU, which the AI needs. Use a recent Chrome or Edge, or an up-to-date Safari.";
+  try{const e=await navigator.storage.estimate();D.free=e.quota-e.usage}catch(e){}
+  let b=(D.ram||(D.mobile?4:8))*1000*(D.mobile?.25:.28);if(D.cpu&&D.cpu<4)b*=.7;if(D.maxBuf&&D.maxBuf<=2.2e9)b=Math.min(b,1500);D.budget=Math.max(500,Math.round(b));
+  try{const cp=+localStorage.getItem("lmp.cap");if(cp>0){D.budget=Math.min(D.budget,cp);D.capped=true}}catch(e){}
+  REC=pick();
+}
+function renderDevice(){
+  const rows=[["Device",D.mobile?"Phone or tablet":"Computer"],["Memory",D.ram?"About "+D.ram+" GB"+(D.ram>=8?" or more":""):"Not shared by this browser"],["CPU threads",D.cpu||"Unknown"],["Graphics",D.gpu],["Fast 16-bit math",navigator.gpu?(D.f16?"Supported":"Not supported"):"No WebGPU"],["Free storage",D.free?(D.free/1e9).toFixed(1)+" GB":"Unknown"]];
+  const g=$("dev");g.replaceChildren(el("h3",null,"Your device"));const dl=el("dl");rows.forEach(([k,v])=>dl.append(el("dt",null,k),el("dd",null,String(v))));g.appendChild(dl);
+  g.appendChild(el("p","small","Browsers share only rough numbers, so this is an estimate. It is read on your device and never sent anywhere."));
+}
+function renderRec(){
+  const r=$("rec");r.replaceChildren();if(!REC||!navigator.gpu){r.hidden=true;return}r.hidden=false;
+  r.append(el("h3",null,"Best for your device"),el("p",null,pretty(REC.model_id)));
+  r.appendChild(el("p","small",`Needs about ${gb(REC)} GB of graphics memory. Your estimated budget is ${(D.budget/1000).toFixed(1)} GB.`+(D.mobile?" On phones, smaller models run best. Use Wi-Fi for the download.":"")));
+  const on=installed.has(REC.model_id),b=el("button","primary",activeId===REC.model_id?"In use":on?"Use recommended model":"Download recommended model");b.disabled=busy||activeId===REC.model_id;b.onclick=()=>load(REC.model_id);r.appendChild(b);
+  if(D.capped){r.appendChild(el("p","small","The limit was lowered after a memory problem on this device."));const rb=el("button",null,"Reset memory limit");rb.onclick=()=>{try{localStorage.removeItem("lmp.cap")}catch(e){}location.reload()};r.appendChild(rb)}
+}
+function show(v){$("lib").hidden=v!=="lib";$("chat").hidden=v!=="chat";$("back").hidden=!engine;$("chip").textContent=activeId?"Model: "+pretty(activeId):"Models";if(v==="chat")$("log").scrollTop=1e9}
 
 function renderLib(){
+  renderRec();
   const q=$("q").value.toLowerCase(),big=$("big").checked,box=$("rows");box.replaceChildren();
-  const items=ALL.filter(m=>(big||(m.vram_required_MB||0)<=3500)&&m.model_id.toLowerCase().includes(q));
+  const items=ALL.filter(m=>ok(m)&&m.model_id.toLowerCase().includes(q)&&(big||installed.has(m.model_id)||mb(m)<=D.budget*1.3));
   if(!items.length)box.appendChild(el("p","small","No models match."));
   for(const m of items){
     const id=m.model_id,on=installed.has(id),row=el("div","row"+(id===activeId?" act":"")),info=el("div","info"),t=el("b",null,pretty(id));
+    if(REC&&id===REC.model_id)t.appendChild(el("span","tag","Recommended"));
     if(on)t.appendChild(el("span","tag","Installed"));
-    info.append(t,el("span","small","About "+((m.vram_required_MB||0)/1000).toFixed(1)+" GB of GPU memory"));
+    if(mb(m)>D.budget)t.appendChild(el("span","tag w","Heavy for this device"));
+    info.append(t,el("span","small","About "+gb(m)+" GB of graphics memory"));
     const use=el("button","primary",id===activeId?"In use":on?"Use":"Download");use.disabled=busy||id===activeId||!navigator.gpu;use.onclick=()=>load(id);
     row.append(info,use);
-    if(on){const del=el("button","danger",armed===id?"Confirm delete":"Delete");del.disabled=busy;del.onclick=()=>{if(armed===id){remove(id)}else{armed=id;renderLib();setTimeout(()=>{if(armed===id){armed=null;renderLib()}},3500)}};row.appendChild(del)}
+    if(on){const del=el("button","danger",armed===id?"Confirm delete":"Delete");del.disabled=busy;del.onclick=()=>{if(armed===id)remove(id);else{armed=id;renderLib();setTimeout(()=>{if(armed===id){armed=null;renderLib()}},3500)}};row.appendChild(del)}
     box.appendChild(row);
   }
 }
+async function refreshInstalled(){await Promise.all(ALL.map(async m=>{try{(await webllm.hasModelInCache(m.model_id))?installed.add(m.model_id):installed.delete(m.model_id)}catch(e){}}))}
+async function storage(){try{const e=await navigator.storage.estimate();$("store").textContent=`Browser storage in use: ${(e.usage/1e9).toFixed(2)} GB of about ${Math.round(e.quota/1e9)} GB available.`}catch(e){}}
+async function awake(on){try{if(on)wl=navigator.wakeLock?await navigator.wakeLock.request("screen"):null;else if(wl){await wl.release();wl=null}}catch(e){}}
 async function load(id){
-  if(busy)return;busy=true;armed=null;$("prog").hidden=false;$("bar").style.width="0";$("pt").className="small";$("pt").textContent="Starting…";renderLib();
+  if(busy)return;busy=true;armed=null;$("prog").hidden=false;$("bar").style.width="0";$("pt").className="small";$("pt").textContent="Starting…";renderLib();awake(true);
   try{
     if(engine){try{await engine.unload()}catch(e){}engine=null;activeId=null}
     engine=await webllm.CreateMLCEngine(id,{initProgressCallback:r=>{$("bar").style.width=Math.round((r.progress||0)*100)+"%";$("pt").textContent=r.text||""}});
-    activeId=id;history=[];$("log").replaceChildren();note("Loaded "+pretty(id)+". Type a message, or type / to see commands.");
+    activeId=id;retried=false;history=[];$("log").replaceChildren();note("Loaded "+pretty(id)+". Type a message, or type / to see commands.");
     try{navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-    $("prog").hidden=true;busy=false;show("chat");
-  }catch(e){$("pt").textContent="Could not load this model: "+(e&&e.message?e.message:e)+" Try a smaller one.";$("pt").className="small err";busy=false}
-  await refreshInstalled();renderLib();storage();show(engine?"chat":"lib");
+    $("prog").hidden=true;
+  }catch(e){engine=null;activeId=null;const mm=ALL.find(x=>x.model_id===id);if(mm&&memErr(e))cap(mb(mm)-1);$("pt").textContent="Could not load this model. "+fe(e);$("pt").className="small err"}
+  busy=false;awake(false);await refreshInstalled();renderLib();storage();show(engine?"chat":"lib");
 }
 async function remove(id){
   armed=null;busy=true;renderLib();
-  try{if(id===activeId){try{await engine.unload()}catch(e){}engine=null;activeId=null}await webllm.deleteModelAllInfoInCache(id);installed.delete(id)}catch(e){$("pt").textContent="Could not delete: "+(e&&e.message||e);$("prog").hidden=false}
+  try{if(id===activeId){try{await engine.unload()}catch(e){}engine=null;activeId=null}await webllm.deleteModelAllInfoInCache(id);installed.delete(id)}catch(e){$("pt").textContent="Could not delete: "+fe(e);$("prog").hidden=false}
   busy=false;await refreshInstalled();renderLib();storage();show(engine?"chat":"lib");
 }
 
-function copy(t,b){const o=b.textContent,done=ok=>{b.textContent=ok?"Copied":"Select and copy";setTimeout(()=>b.textContent=o,1500)};
-  (navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false)).then(ok=>{if(!ok){try{const a=el("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e){}}done(ok)})}
+function copy(t,b){const o=b.textContent,done=k=>{b.textContent=k?"Copied":"Select and copy";setTimeout(()=>b.textContent=o,1500)};
+  (navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false)).then(k=>{if(!k){try{const a=el("textarea");a.value=t;document.body.appendChild(a);a.select();k=document.execCommand("copy");a.remove()}catch(e){}}done(k)})}
 function md(c,t){
   c.replaceChildren();
   t.split("```").forEach((p,i)=>{
@@ -145,7 +191,7 @@ function md(c,t){
     else if(p){const s=el("span");p.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/).forEach(x=>{if(/^\*\*.+\*\*$/.test(x))s.appendChild(el("strong",null,x.slice(2,-2)));else if(/^`.+`$/.test(x))s.appendChild(el("code","ic",x.slice(1,-1)));else s.appendChild(document.createTextNode(x))});c.appendChild(s)}
   });
 }
-const scroll=()=>{$("log").scrollTop=1e9};
+const scroll=()=>{$("log").scrollTop=1e9},near=()=>{const l=$("log");return l.scrollHeight-l.scrollTop-l.clientHeight<90};
 function note(t){$("log").appendChild(el("div","m sys",t));scroll()}
 function sysText(){const c=$("sys").value.trim();return BASE+(c?"\n\nStanding rules from the user:\n"+c:"")}
 
@@ -153,16 +199,19 @@ async function gen(){
   busy=true;$("send").hidden=true;$("stop").hidden=false;$("stats").textContent="";
   const wrap=el("div","m ai"),body=el("div","body","…");wrap.appendChild(body);$("log").appendChild(wrap);scroll();
   let recent=history.slice(-12);while(recent.length&&recent[0].role!=="user")recent.shift();
-  let out="",usage=null;
+  let out="",usage=null,raf=0,stick=true,lost=false;
+  const flush=()=>{raf=0;md(body,out);if(stick)scroll()};
   try{
     const s=await engine.chat.completions.create({messages:[{role:"system",content:sysText()},...recent],stream:true,stream_options:{include_usage:true},temperature:+$("temp").value,max_tokens:800});
-    for await(const c of s){const d=c.choices[0]?.delta?.content;if(d){out+=d;md(body,out);scroll()}if(c.usage)usage=c.usage}
-    if(!out)body.textContent="(no answer)";
-    history.push({role:"assistant",content:out});
+    for await(const c of s){const d=c.choices[0]?.delta?.content;if(d){out+=d;stick=near();if(!raf)raf=requestAnimationFrame(flush)}if(c.usage)usage=c.usage}
+    if(raf)cancelAnimationFrame(raf);
+    if(out)md(body,out);else body.textContent="(no answer)";
+    history.push({role:"assistant",content:out});retried=false;
     const sp=usage&&usage.extra&&usage.extra.decode_tokens_per_s;if(sp)$("stats").textContent=sp.toFixed(1)+" tokens per second";
-  }catch(e){if(out){history.push({role:"assistant",content:out})}else body.textContent="Something went wrong: "+(e&&e.message?e.message:e)}
+  }catch(e){if(raf)cancelAnimationFrame(raf);if(out){md(body,out);history.push({role:"assistant",content:out})}else if(lostErr(e)){lost=true;body.textContent="The AI engine stopped, usually because the graphics memory ran out. Restarting it…"}else body.textContent="Something went wrong. "+fe(e)}
   if(out){const a=el("div","act2"),b=el("button",null,"Copy");b.onclick=()=>copy(out,b);a.appendChild(b);wrap.appendChild(a)}
-  busy=false;$("send").hidden=false;$("stop").hidden=true;$("in").focus();
+  busy=false;$("send").hidden=false;$("stop").hidden=true;scroll();if(!D.mobile)$("in").focus();
+  if(lost){busy=true;if(await recover()){wrap.remove();return gen()}busy=false;body.textContent="This model is too heavy for your device, so it stopped. I lowered the recommended size. Please pick a smaller model.";$("stats").textContent="";await refreshInstalled();renderLib();show("lib")}
 }
 function ask(shown,prompt){history.push({role:"user",content:prompt});$("log").appendChild(el("div","m me",shown));scroll();return gen()}
 function retry(){if(busy||!history.length)return;if(history[history.length-1].role==="assistant"){history.pop();const l=$("log");if(l.lastChild)l.lastChild.remove()}if(history.length)gen()}
@@ -171,7 +220,7 @@ function help(){note("Commands\n"+Object.entries(CMDS).map(([k,v])=>"/"+k+"  "+v
 function clearChat(){history=[];$("log").replaceChildren();$("stats").textContent="";try{engine&&engine.resetChat()}catch(e){}note("New chat started.")}
 
 function submit(){
-  const text=$("in").value.trim();if(!text||busy||!engine)return;$("in").value="";pal();
+  const text=$("in").value.trim();if(!text||busy||!engine)return;$("in").value="";fit();pal();
   if(text[0]==="/"){
     const sp=text.indexOf(" "),name=(sp<0?text.slice(1):text.slice(1,sp)).toLowerCase(),arg=sp<0?"":text.slice(sp+1).trim();
     if(CMDS[name]){if(!arg||(name==="translate"&&!arg.includes(":"))){note("Usage: "+(name==="translate"?CMDS[name].d:"/"+name+" <your text>"));return}return ask(text,CMDS[name].p(arg))}
@@ -188,15 +237,17 @@ function pal(){
   Object.keys(all).filter(k=>k.startsWith(v.slice(1).toLowerCase())).forEach(k=>{const b=el("button",null,"/"+k);b.title=all[k];b.onclick=()=>{$("in").value="/"+k+" ";$("in").focus();pal()};p.appendChild(b)});
   p.hidden=!p.children.length;
 }
+function fit(){const t=$("in");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"}
 function save(){try{localStorage.setItem("lmp1",JSON.stringify({sys:$("sys").value,t:$("temp").value}))}catch(e){}}
 $("send").onclick=submit;$("stop").onclick=()=>engine&&engine.interruptGenerate();
-$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();submit()}});$("in").addEventListener("input",pal);
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!D.mobile){e.preventDefault();submit()}});$("in").addEventListener("input",()=>{fit();pal()});
 $("temp").oninput=()=>{$("tv").textContent=$("temp").value;save()};$("sys").oninput=save;
 $("preset").onchange=()=>{$("sys").value=PRESETS[$("preset").value];save()};
 $("retry").onclick=retry;$("clear").onclick=clearChat;
 $("chip").onclick=()=>show("lib");$("back").onclick=()=>show("chat");$("q").oninput=renderLib;$("big").onchange=renderLib;
 try{const j=JSON.parse(localStorage.getItem("lmp1")||"null");if(j){$("sys").value=j.sys||"";$("temp").value=j.t||"0.3";$("tv").textContent=$("temp").value}}catch(e){}
-renderLib();refreshInstalled().then(()=>{renderLib();storage()});
+$("in").placeholder=D.mobile?"Message, or type / for commands":"Message, or type / for commands. Enter sends, Shift+Enter adds a line.";
+(async()=>{await detect();renderDevice();renderLib();await refreshInstalled();renderLib();storage()})();
 </script>
 </body>
 </html>
